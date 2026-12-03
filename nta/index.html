@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NTA — iilliaa</title>
+<meta name="description" content="NTA — the new single by iilliaa. Out now.">
+<meta property="og:title" content="iilliaa — NTA">
+<meta property="og:description" content="Out now.">
+<meta property="og:type" content="music.song">
+<meta property="og:url" content="https://iilliaa.com/nta/">
+<meta property="og:image" content="https://iilliaa.com/nta/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" as="image" href="poster.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='%23f2f2f2' font-family='Arial,sans-serif'>i</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0a0a0a url(poster.jpg) center 60% / cover no-repeat;
+    color: #fff;
+    font-family: "Play", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  video {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 60%;
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  video.on { opacity: 1; }
+  main {
+    position: fixed;
+    left: clamp(24px, 10vw, 160px);
+    top: 26vh;
+    text-shadow: 0 1px 12px rgba(0,0,0,.25);
+  }
+  h1 {
+    font-weight: 400;
+    font-size: clamp(44px, min(7.9vw, 4.4vh), 120px);
+    line-height: 1;
+    color: rgba(255,255,255,.88);
+  }
+  .by {
+    font-size: clamp(24px, min(4.2vw, 2.35vh), 64px);
+    color: rgba(255,255,255,.6);
+    margin: .15em 0 .35em;
+  }
+  ul { list-style: none; }
+  li { line-height: 1.65; }
+  a {
+    font-size: clamp(17px, min(3vw, 1.7vh), 44px);
+    color: rgba(255,255,255,.95);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  a:hover, a:focus-visible { color: rgba(255,255,255,.6); outline: none; }
+  @media (min-width: 900px) {
+    h1 { font-size: clamp(64px, 5.5vw, 120px); }
+    .by { font-size: clamp(34px, 2.9vw, 64px); }
+    a { font-size: clamp(20px, 1.6vw, 34px); }
+  }
+  footer {
+    position: fixed; left: 0; right: 0;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    text-align: center;
+    font-size: 12px; letter-spacing: .02em;
+    color: rgba(255,255,255,.45);
+  }
+  footer a { font-size: inherit; color: inherit; }
+  footer a:hover, footer a:focus-visible { color: rgba(255,255,255,.85); }
+  footer span { margin: 0 .6em; }
+  main > * { opacity: 0; animation: in .9s ease forwards; }
+  main > *:nth-child(2) { animation-delay: .15s; }
+  main > *:nth-child(3) { animation-delay: .3s; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { main > * { animation: none; opacity: 1; } video { display: none; } }
+</style>
+</head>
+<body>
+<video id="bg" autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true">
+  <source src="bg-1080.mp4" type="video/mp4" media="(min-width: 900px)">
+  <source src="bg-720.mp4" type="video/mp4">
+</video>
+<main>
+  <h1>NTA</h1>
+  <p class="by">by iilliaa</p>
+  <ul>
+    <!-- TODO: replace with the NTA release links -->
+    <li><a href="https://open.spotify.com/artist/3XDX6PbRtAzovlF2DnoT5F" target="_blank" rel="noopener">spotify</a></li>
+    <li><a href="https://music.apple.com/artist/iilliaa/1711046844" target="_blank" rel="noopener">apple music</a></li>
+    <li><a href="https://music.youtube.com/@iilliaa" target="_blank" rel="noopener">youtube music</a></li>
+  </ul>
+</main>
+
+<footer>
+  <a href="/">iilliaa.com</a><span>·</span><a href="mailto:contact@iilliaa.com">contact@iilliaa.com</a>
+</footer>
+
+<script>
+  const v = document.getElementById('bg');
+  const show = () => v.classList.add('on');
+  v.addEventListener('playing', show, { once: true });
+  if (!v.paused && v.readyState > 2) show();
+</script>
+</body>
+</html>
